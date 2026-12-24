@@ -80,7 +80,7 @@ Historical details remain in the phase records and `CHANGELOG.md`. They are not 
 
 ### Phase 19.2 locked volume-intelligence architecture
 
-The authoritative methodology is `muscle-volume-v1`; full formulas and evidence live in [`DOMAIN-RULES.md`](DOMAIN-RULES.md).
+The original Phase 19 methodology is `muscle-volume-v1`; v2 granularity is described in Phase 19.10. Historical reports retain their methodology version. Full v1 formulas and evidence live in [`DOMAIN-RULES.md`](DOMAIN-RULES.md).
 
 - Primary muscle group remains the exercise browsing/sorting taxonomy; it is not the secondary-muscle scoring engine.
 - Phase 19 uses **set-stimulus equivalents** internally and presents muscle-group totals as **effective sets**. This is analytics, not XP.
@@ -209,7 +209,7 @@ This is the shipped Phase 19 release contract.
 | 20.3A | **DONE** | Program configuration and scheduling: 4/8 weeks, compatible split selection, start date, training weekdays, exact scheduled dates, and planned-vs-actual execution lineage |
 | 20.4 | **DONE** | Persist generated programs as structured planned workouts/prescriptions that launch into the normal workout flow with durable execution lineage |
 | 20.5 | **IN VALIDATION** | Append-only adaptive progression of future planned prescriptions from completed workout evidence plus existing Phase 19 performance-aware volume signals |
-| 20.6 | **PLANNED** | Program UI plus optional downloadable PDF export; the in-app structured program remains authoritative |
+| 20.6 | **IMPLEMENTED — closeout pending** | Program UI plus optional downloadable PDF export; the in-app structured program remains authoritative |
 | 20.7 | **IN PROGRESS** | First-run tutorial, regression, safety/quality validation, documentation, and production release |
 
 Phase 20 consumes Phase 19 intelligence rather than duplicating it. Program generation should use the user's goals, schedule, equipment, established exercise history/E1RM confidence, recent performance, and muscle-volume status. A generated exercise can be marked unavailable and replaced with a compatible alternative that preserves program intent as closely as possible. Injury/physical-limitation input is treated as an exclusion constraint, not a diagnosis or claim that a substitute is medically safe.

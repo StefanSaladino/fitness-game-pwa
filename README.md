@@ -1,57 +1,79 @@
 # Top Set
 
-Top Set is a lifting-first fitness game and installable PWA built with React, TypeScript, Vite, and Supabase. It combines durable workout logging, lifting progression, groups/competition, badges, social features, offline recovery, platform administration, and performance-aware muscle-volume intelligence.
+A lifting-first fitness game and installable PWA. People log workouts, follow their lifting progress, compete with friends in groups and get monthly PDF training reports, and an interrupted workout can be recovered after the app is closed or loses its connection.
 
-The active product scoring model is `lifting-v1`. Lifting is primary; cardio is an accessory bonus. The separate Phase 19 muscle-volume analytics methodology is `muscle-volume-v1` and does not change XP/scoring. See [`docs/DOMAIN-RULES.md`](docs/DOMAIN-RULES.md) for the authoritative domain rules.
+[Live app](https://topset2026.netlify.app) · [Case study](https://stefansaladino.pages.dev/work/top-set/) · [Engineering docs](docs/README.md)
 
-## Current development status
+<img src="https://raw.githubusercontent.com/StefanSaladino/Personal-portfolio/main/public/projects/top-set-active-workout.jpeg" alt="Top Set active workout screen showing a barbell bench press set with weight and repetitions" width="300">
 
-Phase 19 remains complete in **Top Set v1.1.1**. **Phase 20 — Personalized Training Programs — is active. Phases 20.0–20.5 are complete; Phase 20.6 program UI/PDF, user volume controls, learned personal-volume baselines, guided limitation exclusions, and real-app routing are implemented and in closeout validation. Phase 20.7 is the full Phase 20 regression/safety/release gate.**
+## What it does
 
-The completed Phase 19 release includes completed-period Reports UI, idempotent frozen monthly source snapshots, deterministic development QA, real `pdf-lib` PDF generation, hosted workout-to-report E2E validation, verified private latest-PDF retention with short-lived signed downloads, and measured capacity/security validation. Long-term structured snapshots plus latest-only PDF retention remain the shipped retention contract; destructive workout-history cleanup is deferred.
+- **Workout logging:** sets, reps and load for lifts, plus Supersets, Drop Sets, Pyramids and cardio as an accessory.
+- **Progress:** per-exercise history and estimated one-rep maxes, weekly and monthly lifting summaries, and muscle-volume analytics.
+- **Training programs:** personalized programs with adaptive progression and a printable program PDF.
+- **Competition and social:** groups, standings, badges, group chat, reactions and a global leaderboard.
+- **Reports:** monthly training-review PDFs generated with `pdf-lib`, stored privately and downloaded through short-lived signed links.
+- **Administration:** platform admin tools for accounts, moderation, messaging and capacity monitoring.
 
-See [`docs/ROADMAP.md`](docs/ROADMAP.md) for the milestone view, the completed Phase 19 release, and the active Phase 20 checkpoint.
+## How it's built
 
-## Stack
+React 19 · TypeScript · Vite · Supabase (PostgreSQL, Auth, Storage, RPCs, Row Level Security, Edge Functions) · IndexedDB · Vitest · React Testing Library · Playwright · pgTAP · Netlify
 
-- React 19 + TypeScript
-- Vite
-- Supabase Auth, PostgreSQL, Storage, RPCs, RLS, and Edge Functions
-- IndexedDB-backed workout recovery
-- Vitest + React Testing Library
-- Playwright across desktop Chromium, Android-class Chromium, and iPhone-class WebKit
-- `pdf-lib` for generated monthly training-review PDFs
-- Netlify hosting configuration
+```text
+React / TypeScript / Vite PWA
+            ↓
+screen + feature components
+            ↓
+focused hooks / controllers
+            ↓
+feature services / repositories
+            ↓
+Supabase Auth / Postgres / Storage / RPC / Edge Functions
+```
 
-## Local development
+Pure scoring and validation rules live in `src/domain/` with no React or Supabase dependency. Screens never write scoring or progression directly; those actions go through guarded database functions. [Architecture](docs/ARCHITECTURE.md) has the full picture.
 
-Requirements: Node.js 20+ and npm.
+## Engineering challenges
+
+- **Fair scoring.** Raw strength can't decide who wins, so the `lifting-v1` model scores a qualifying workout, exercises completed, exercises improved and a small cardio bonus, and caps each day at 125 XP. Scoring and personal bests are owned by the server, not the browser. See [domain rules](docs/DOMAIN-RULES.md).
+- **Workouts that survive interruptions.** The active session is kept in IndexedDB, and server writes are idempotent with revision checks, so an offline retry can't duplicate a workout or its XP and a conflict fails visibly instead of overwriting.
+- **Advanced sets without a second data model.** Drop Sets and Pyramids are one logical set with ordered stages, so history, recovery and scoring keep working unchanged.
+- **Analytics kept apart from scoring.** Muscle-volume analytics are versioned separately from XP, so the methodology can improve without changing anyone's score.
+
+## Testing and security
+
+- Row Level Security and database functions enforce who can read and change each record. Rollback-safe pgTAP tests cover those rules in `supabase/tests/`.
+- Vitest unit and integration tests cover domain logic, services, hooks and screens.
+- Playwright runs browser flows on desktop Chromium, Android-class Chromium and iPhone-class WebKit, including offline recovery and PWA install behaviour.
+- GitHub Actions runs `npm run validate` (typecheck, unit and integration tests, build with a bundle-size check, and a migration and database-test contract check) on every pull request. See [CI validation](docs/CI-VALIDATION.md).
+- Only browser-safe values go in `VITE_*` variables. See [environment](docs/ENVIRONMENT.md).
+
+## Project status
+
+Published and in active development at version 1.2.1. Phase 19 (muscle-volume analytics and monthly reports) is complete. Phase 20 adds personalized training programs; its program screens, printable plans and first-run tutorial are built, and the full release check is in progress. The [roadmap](docs/ROADMAP.md) and [changelog](CHANGELOG.md) have the details.
+
+## Run it locally
+
+Requires Node.js 20+ and npm; CI uses Node.js 24.
 
 ```bash
 npm ci
-cp .env.example .env.local
+cp .env.example .env.local   # PowerShell: Copy-Item .env.example .env.local
 npm run dev
 ```
 
-On PowerShell:
+Top Set uses a hosted Supabase project, so Docker and a local Supabase stack aren't needed. See [Supabase setup](docs/SUPABASE-SETUP.md).
 
-```powershell
-npm ci
-Copy-Item .env.example .env.local
-npm run dev
-```
+## Engineering guide
 
-Populate `.env.local` only with browser-safe values described in [`docs/ENVIRONMENT.md`](docs/ENVIRONMENT.md). Never place service-role keys, database passwords, provider tokens, or other secrets in `VITE_*` variables.
-
-Top Set uses a **hosted-first Supabase workflow**. Docker and a local Supabase stack are not required by the supported development path. See [`docs/SUPABASE-SETUP.md`](docs/SUPABASE-SETUP.md).
-
-## Validation
-
-The canonical validation contract is [`docs/CI-VALIDATION.md`](docs/CI-VALIDATION.md). Use focused tests while developing a slice, then run the applicable full acceptance/release gate before closing a phase or release checkpoint.
-
-Phase 19 report validation included the training-report model, service, hook, screen, QA-fixture, and PDF tests. The synthetic stress fixture also re-opens its generated PDF with `pdf-lib` and requires at least three pages, so pagination is tested rather than only the PDF file signature.
-
-## Repository layout
+| Reference | What to inspect |
+| --- | --- |
+| [Architecture](docs/ARCHITECTURE.md) | Runtime layers and feature ownership |
+| [Database](docs/DATABASE.md) | Authorization, data integrity and migration boundaries |
+| [Domain rules](docs/DOMAIN-RULES.md) | Scoring and versioned analytical methodology |
+| [Maintainer guide](docs/MAINTAINER-GUIDE.md) | High-risk modules, offline replay and change workflow |
+| [CI validation](docs/CI-VALIDATION.md) | Local, database and browser acceptance |
+| [Documentation index](docs/README.md) | Current references and historical phase records |
 
 ```text
 src/                 React application, domain logic, features, PWA code
@@ -63,16 +85,4 @@ scripts/             repository validation and release guardrails
 docs/                canonical technical docs + historical phase records
 ```
 
-## Documentation
-
-Start with [`docs/README.md`](docs/README.md). It identifies the source of truth for each topic and distinguishes current reference documents from historical phase records.
-
-Repository history belongs in Git and `CHANGELOG.md`. One-off patch manifests, handoff text files, hotfix READMEs, and duplicated validation instructions should not be committed.
-
-## Maintainer handoff
-
-For architecture boundaries, change recipes, generated-file rules, Phase 20 ownership, and the "do not casually change this" list, read [`docs/MAINTAINER-GUIDE.md`](docs/MAINTAINER-GUIDE.md) before making cross-cutting changes.
-
-## Contributing
-
-See [`CONTRIBUTING.md`](CONTRIBUTING.md) for architecture boundaries, small-slice delivery rules, migration discipline, documentation policy, and release expectations.
+Contribution rules are in [CONTRIBUTING.md](CONTRIBUTING.md).

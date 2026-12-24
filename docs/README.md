@@ -18,13 +18,13 @@ This directory contains two kinds of documentation: **current reference document
 | UI design/implementation gate | [`UI-DEVELOPMENT-GATE.md`](UI-DEVELOPMENT-GATE.md) |
 | Phase 19 capacity/retention validation | [`PHASE19-CAPACITY-VALIDATION.md`](PHASE19-CAPACITY-VALIDATION.md) |
 | Active Phase 20 personalized-program contract | [`PHASE20-PERSONALIZED-PROGRAMS.md`](PHASE20-PERSONALIZED-PROGRAMS.md) |
-| Historical Phase 18 live-workout/native sequencing detail | [`PHASE18-LIVE-WORKOUT-ROADMAP.md`](PHASE18-LIVE-WORKOUT-ROADMAP.md) |
+| Maintainer handoff | [`MAINTAINER-GUIDE.md`](MAINTAINER-GUIDE.md) |
 
 Repository-wide contribution rules live in [`../CONTRIBUTING.md`](../CONTRIBUTING.md).
 
 ## Active documentation checkpoint
 
-Phase 19 is complete in Top Set v1.1.1. Phase 20 Personalized Training Programs is active: **20.0–20.5 are complete; 20.6 is implemented and in closeout validation; 20.7 is the planned full regression/safety/release gate.** The current Phase 20 contract is maintained in `PHASE20-PERSONALIZED-PROGRAMS.md`.
+Phase 19 is complete. The checked-in package version is 1.2.1; Phase 20.6 is implemented, and Phase 20.7 includes the first-run tutorial and full release gate. See the [roadmap](ROADMAP.md), [changelog](../CHANGELOG.md), and [current program contract](PHASE20-PERSONALIZED-PROGRAMS.md) for status and evidence. Hosted acceptance is a separate check.
 
 ## Maintainer guide
 
@@ -50,4 +50,4 @@ Once a phase is complete:
 - Remove superseded standalone notes once their lasting decision is represented in current docs or Git history.
 - Prefer primary vendor documentation over copied third-party instructions for external APIs/platform behavior.
 
-- `PHASE19-10-MUSCLE-VOLUME-V2.md` - granular back/deltoid volume methodology and safe v1-to-v2 rollout.
+Historical reference examples: [Phase 18 workout](PHASE18-LIVE-WORKOUT-ROADMAP.md) and [Phase 19 muscle-volume v2](PHASE19-10-MUSCLE-VOLUME-V2.md). Current implementation contracts remain in the table above.

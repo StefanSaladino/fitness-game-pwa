@@ -578,7 +578,7 @@
   .addActions .primarySetAction { grid-column: auto; }
 }
 
-/* Phase 18.8A mobile set density */
+/* Compact mobile set rows */
 @media (max-width: 767px) {
   .setStage {
     gap: 10px;
@@ -705,7 +705,7 @@
   }
 }
 
-/* Phase 18.8A weighted-set viewport refinement */
+/* Weighted-set controls at narrow viewport widths */
 @media (max-width: 767px) {
   .weightedRow {
     grid-template-columns: 3rem minmax(0, 1fr) auto;
@@ -774,7 +774,7 @@
 }
 
 
-/* Phase 18.8B standard-set completion controls alignment */
+/* Align standard and advanced set-completion controls. */
 @media (max-width: 767px) {
   .weightedRow .completionControls {
     width: max-content;
@@ -783,9 +783,7 @@
   }
 
   /*
-   * Match the advanced-set Done button exactly.
-   * This deliberately overrides the temporary 52px
-   * compact version added during the 18.8A viewport pass.
+   * Match the advanced-set completion target; maintain shared touch geometry.
    */
   .weightedRow .completeButton {
     width: auto;
@@ -819,7 +817,7 @@
 }
 
 
-/* v1.0.1 desktop standard-set controls */
+/* Desktop standard-set controls */
 @media (min-width: 768px) {
   .weightedHeader,
   .weightedRow {
@@ -873,7 +871,7 @@
     justify-self: center;
   }
 }
-/* v1.0.3 mobile standard-set layout */
+/* Mobile standard-set layout */
 @media (max-width: 767px) {
   /*
    * Match the successful Drop Set mobile hierarchy and spacing:
@@ -935,4 +933,4 @@
     padding-top: 8px;
   }
 }
-/* end v1.0.3 mobile standard-set layout */
+/* End mobile standard-set layout */

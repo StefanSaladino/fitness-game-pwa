@@ -4,7 +4,7 @@
 
 /*
  * Shared Top Set primitives + legacy compatibility.
- * Phase 16 uses charcoal/near-black surfaces and one warm interaction accent.
+ * Shared primitives use neutral surfaces and a warm interaction accent.
  * Feature-specific layout remains colocated with each feature.
  */
 
@@ -567,7 +567,7 @@
   }
 }
 
-/* Legacy Phase 5.3A production authentication */
+/* Legacy authentication selectors retained for existing screens. */
 .auth-experience {
   min-height: 100vh;
   display: grid;
@@ -714,7 +714,7 @@
 .verification-panel p { margin: 0 0 6px; color: var(--color-text-muted); line-height: 1.55; }
 .verification-panel strong { color: var(--color-text); }
 
-/* Legacy Phase 5.3A onboarding classes stay available but inherit Top Set styling. */
+/* Legacy onboarding selectors inherit the shared Top Set styling. */
 .onboarding-shell {
   width: min(1180px, calc(100% - 28px));
   min-height: 100vh;

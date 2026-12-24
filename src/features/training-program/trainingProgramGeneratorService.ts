@@ -191,7 +191,7 @@ export function createTrainingProgramGeneratorService(
             }];
           } catch {
             // During the staged v1 -> v2 rollout, legacy BACK/SHOULDERS
-            // recommendation rows are not valid Phase 20 granular targets.
+            // recommendation rows are not valid granular training-program targets.
             return [];
           }
         });

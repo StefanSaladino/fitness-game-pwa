@@ -17,8 +17,7 @@
 
   /*
    * Compatibility aliases only. They keep pre-migration feature CSS from
-   * reintroducing the old blue brand language while later Phase 16 pages
-   * are redesigned one by one.
+   * reintroducing the old blue palette while older selectors remain in use.
    */
   --color-blue: var(--color-accent);
   --color-blue-strong: var(--color-accent-strong);
