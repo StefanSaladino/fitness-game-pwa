@@ -12,7 +12,7 @@ Top Set is a mobile-first application. Desktop layouts are deliberate adaptation
 - keep motion purposeful and respect `prefers-reduced-motion`;
 - never encode scoring, authorization, or persistence decisions only in presentation state.
 
-See [`UI-ANTI-AI-LAYOUT-RULES.md`](UI-ANTI-AI-LAYOUT-RULES.md) for additional visual guardrails.
+See [the UI development gate](UI-DEVELOPMENT-GATE.md) for behavior, responsive and visual review requirements.
 
 ## Shell ownership
 
