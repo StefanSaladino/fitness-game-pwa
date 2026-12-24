@@ -7,7 +7,7 @@ Phase 20 adds structured, personalized four- or eight-week lifting programs whil
 
 The first methodology identifier is `training-program-v1`.
 
-A generated program is a four-week training block that can begin on any date. Initial goals are `STRENGTH`, `HYPERTROPHY`, and `BALANCED`. A user chooses 1–6 lifting sessions per week. Identical generator version + identical persisted input snapshot must produce the same program; v1 does not use random exercise swapping.
+The initial 20.0 design specified a four-week block. Phase 20.3A expands this to four or eight weeks with explicit scheduling. Initial goals are `STRENGTH`, `HYPERTROPHY`, and `BALANCED`. A user chooses 1–6 lifting sessions per week. Identical generator version + identical persisted input snapshot must produce the same program; v1 does not use random exercise swapping.
 
 ## Existing-system boundaries
 
@@ -28,7 +28,7 @@ A generated program is a four-week training block that can begin on any date. In
 
 ## Program structure
 
-A valid program contains exactly four weeks and exactly the requested session count in each week. Each session contains 1–8 unique canonical exercises in stable contiguous order. Exercise prescriptions carry working-set count, rep range, optional target load, explicit bodyweight load mode where applicable, and optional Superset structure.
+A valid program contains the configured four or eight weeks and the requested session count in each week. Each session contains 1–8 unique canonical exercises in stable contiguous order. Exercise prescriptions carry working-set count, rep range, optional target load, explicit bodyweight load mode where applicable, and optional Superset structure.
 
 The v1 generator does not automatically prescribe Drop Sets, Pyramids, failure sets, AMRAP/max-effort tests, or 1RM testing. Users may still edit the launched workout using existing controls.
 

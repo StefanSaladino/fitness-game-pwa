@@ -2,15 +2,25 @@
 
 Top Set is a lifting-first fitness game and installable PWA built with React, TypeScript, Vite, and Supabase. It combines durable workout logging, lifting progression, groups/competition, badges, social features, offline recovery, platform administration, and performance-aware muscle-volume intelligence.
 
-The active product scoring model is `lifting-v1`. Lifting is primary; cardio is an accessory bonus. The separate Phase 19 muscle-volume analytics methodology is `muscle-volume-v1` and does not change XP/scoring. See [`docs/DOMAIN-RULES.md`](docs/DOMAIN-RULES.md) for the authoritative domain rules.
+The active product scoring model is `lifting-v1`. Lifting is primary; cardio is an accessory bonus. Versioned muscle-volume analytics are separate from XP/scoring; v1 remains readable and v2 adds granular muscle categories. The deployed methodology is determined by the database configuration. See [`docs/DOMAIN-RULES.md`](docs/DOMAIN-RULES.md) for the authoritative domain rules.
 
 ## Current development status
 
-Phase 19 remains complete in **Top Set v1.1.1**. **Phase 20 — Personalized Training Programs — is active. Phases 20.0–20.5 are complete; Phase 20.6 program UI/PDF, user volume controls, learned personal-volume baselines, guided limitation exclusions, and real-app routing are implemented and in closeout validation. Phase 20.7 is the full Phase 20 regression/safety/release gate.**
+The checked-in package version is **1.2.1**. Phase 19 is complete; program UI/PDF and personalization (20.6) are implemented, and the 20.7 tutorial is recorded in the changelog. The full regression, safety and release checkpoint remains subject to verification; a package version or implemented feature is not itself proof of hosted deployment or acceptance.
 
 The completed Phase 19 release includes completed-period Reports UI, idempotent frozen monthly source snapshots, deterministic development QA, real `pdf-lib` PDF generation, hosted workout-to-report E2E validation, verified private latest-PDF retention with short-lived signed downloads, and measured capacity/security validation. Long-term structured snapshots plus latest-only PDF retention remain the shipped retention contract; destructive workout-history cleanup is deferred.
 
 See [`docs/ROADMAP.md`](docs/ROADMAP.md) for the milestone view, the completed Phase 19 release, and the active Phase 20 checkpoint.
+
+## Engineering guide
+
+| Reference | What to inspect |
+| --- | --- |
+| [Architecture](docs/ARCHITECTURE.md) | Runtime layers and feature ownership |
+| [Database](docs/DATABASE.md) | Authorization, data integrity and migration boundaries |
+| [Domain rules](docs/DOMAIN-RULES.md) | Scoring and versioned analytical methodology |
+| [Maintainer guide](docs/MAINTAINER-GUIDE.md) | High-risk modules, offline replay and change workflow |
+| [CI validation](docs/CI-VALIDATION.md) | Local, database and browser acceptance |
 
 ## Stack
 
@@ -25,7 +35,7 @@ See [`docs/ROADMAP.md`](docs/ROADMAP.md) for the milestone view, the completed P
 
 ## Local development
 
-Requirements: Node.js 20+ and npm.
+Requirements: Node.js 20+ and npm; use Node.js 24 to match the checked-in CI workflow.
 
 ```bash
 npm ci

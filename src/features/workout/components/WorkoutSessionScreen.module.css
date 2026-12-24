@@ -954,7 +954,7 @@
   .cancelButton { min-width: 96px; padding-inline: 10px; }
 }
 
-/* Phase 18.8A mobile workout density */
+/* Compact workout controls on mobile */
 @media (max-width: 699px) {
   .workoutContent {
     gap: var(--space-3);
